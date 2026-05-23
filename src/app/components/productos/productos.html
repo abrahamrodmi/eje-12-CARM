@@ -1,0 +1,80 @@
+<div class="container">
+    <h1>Gestión de Productos</h1>
+    <div class="card">
+        <div class="card-body">
+            <div class="card" style="width: 50rem;">
+                <div class="card-body">
+                    <h5 class="card-title">Datos del producto</h5>
+                    <!--form>-->
+                    <input type="hidden" id="id-producto" [(ngModel)]="producto.id">
+
+                    <div class="mb-3">
+                        <label for="nombre" class="form-label">Nombre</label>
+                        <input type="text" class="form-control" id="nombre" aria-describedby="nomHelp"
+                            [(ngModel)]="producto.nombre">
+                        <div id="nomHelp" class="form-text">Ingrese el nombre del producto</div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="precio" class="form-label">Precio</label>
+                        <input type="number" class="form-control" id="precio" aria-describedby="precioHelp"
+                            [(ngModel)]="producto.precio">
+                        <div id="precioHelp" class="form-text">Ingrese el precio del producto</div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="categoria" class="form-label">Categoría</label>
+                        <select class="form-select" id="categoria" [(ngModel)]="producto.categoria">
+                            <option value="" disabled selected>Seleccione una categoría</option>
+                            @for (cat of categorias; track cat) {
+                            <option [value]="cat">{{ cat }}</option>
+                            }
+                        </select>
+                        <div id="categoriaHelp" class="form-text">Seleccione la categoría del producto</div>
+                    </div>
+
+                    <button type="button" class="btn btn-success" style="margin-right: 10px;" (click)="guardarProducto()">
+                        {{ enEdicion ? 'Editar' : 'Guardar' }}
+                    </button>
+                    @if (enEdicion) {
+                    <button type="button" class="btn btn-secondary" (click)="limpiar()">
+                        Cancelar
+                    </button>
+                    }
+
+                    <!--/form-->
+                    <h2>Lista de Productos</h2>
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th scope="col">#</th>
+                                <th scope="col">Nombre</th>
+                                <th scope="col">Precio</th>
+                                <th scope="col">Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @for (producto of productos; track producto.id) {
+                            <tr>
+                                <th scope="row">{{producto.id}}</th>
+                                <td>{{producto.nombre}}</td>
+                                <td>{{producto.precio}}</td>
+                                <td>
+                                    <button class="btn btn-primary btn-sm" style="margin-right: 10px;"
+                                        (click)="actualizarProducto(producto)">
+                                        Editar
+                                    </button>
+                                    <button class="btn btn-danger btn-sm" (click)="eliminarProducto(producto.id)">
+                                        Eliminar
+                                    </button>
+                                </td>
+                            </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
